@@ -5,18 +5,18 @@
 - `supabase-setup.sql`: Tablolar, RLS politikaları, yönetici rolü ve Realtime kurulumu.
 
 ## 1) Supabase projesi
-1. https://supabase.com/dashboard adresinden yeni proje oluşturun.
+1. https://supabase.com/dashboard adresinden mevcut Supabase projenizi açın. Yeni proje oluşturmanız gerekmez.
 2. **Authentication → Users** bölümünden kendi yönetici hesabınızı oluşturun (e-posta/şifre).
 3. **SQL Editor → New query** bölümünü açın.
 4. `supabase-setup.sql` dosyasını açıp içeriğini SQL Editor'e yapıştırın.
-5. SQL içindeki `ADMIN_EMAIL_HERE` metnini yönetici hesabınızın e-posta adresiyle değiştirin ve sorguyu çalıştırın.
+5. Bu projede yönetici e-postası `dkbajuhina@gmail.com` olarak ayarlanmıştır. SQL dosyanızdaki yönetici e-postasının bu adres olduğundan emin olun.
 6. **Project Settings → API** (bazı arayüzlerde **Data API / API Keys**) bölümünden Project URL ve `Publishable key` değerlerini alın. Eski projelerde `anon` public key de kullanılabilir.
 
 ## 2) index.html bağlantı ayarı
-Dosyanın alt tarafındaki `Supabase bağlantısı` bölümünde şu satırı bulun:
+Supabase bağlantısı mevcut proje bilgilerinizle `index.html` dosyasına işlendi. Satır şu şekildedir:
 
 ```js
-const CFG={url:'SUPABASE_URL_BURAYA',key:'SUPABASE_PUBLISHABLE_KEY_BURAYA'};
+const CFG={url:'https://bxkrahkjwbyywhcdwdkv.supabase.co',key:'[Publishable Key index.html dosyasına işlendi]'};
 ```
 
 - `url` alanına Supabase Project URL değerini,
@@ -77,4 +77,4 @@ Tekrar açmak için `active=true` yapın. Kullanıcıların Auth hesabını silm
 - Onaylanmamış veya pasif kullanıcılar uygulama verisini okuyamaz/yazamaz.
 - Ekip kayıtları bu sürümde tüm aktif üyeler arasında ortaktır; kullanıcı bazlı özel kayıt ayrımı yoktur.
 - HTML içindeki Publishable/anon key gizli değildir. Güvenlik, Auth + RLS + `app_users` üyelik kontrolüyle sağlanır.
-- Bu paket, Supabase projesi açılmadan ve URL/key girilmeden canlı veritabanına bağlanamaz. Yönetici hesabı ve SQL kurulumu sizin Supabase hesabınızda tamamlanmalıdır.
+- Bu paket, mevcut Supabase projenizin URL ve Publishable Key bilgileriyle yapılandırılmıştır. SQL kurulumu ve yönetici hesabı Supabase projenizde tamamlanmalıdır.

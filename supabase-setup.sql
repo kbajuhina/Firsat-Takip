@@ -1,6 +1,6 @@
 -- Fırsat Takip: Supabase veritabanı + admin/ekip erişimi
 -- Önce Supabase Authentication > Users bölümünden yönetici hesabını oluşturun.
--- Aşağıdaki ADMIN_EMAIL_HERE ifadesini yönetici e-postasıyla değiştirin.
+-- Aşağıdaki dkbajuhina@gmail.com ifadesini yönetici e-postasıyla değiştirin.
 
 create table if not exists public.app_users (
   id uuid primary key references auth.users(id) on delete cascade,
@@ -90,7 +90,7 @@ with check (public.is_ft_active_user());
 insert into public.app_users (id,email,role,active)
 select id,email,'admin',true
 from auth.users
-where lower(email) = lower('ADMIN_EMAIL_HERE')
+where lower(email) = lower('dkbajuhina@gmail.com')
 on conflict (id) do update
 set email = excluded.email, role = 'admin', active = true;
 

@@ -966,7 +966,7 @@ async function makeReport(){
     console.error(e);toast('Rapor oluşturulamadı.');btn.disabled=false;btn.textContent='PDF oluştur';}}
 
 /* ---------- Supabase bağlantısı ---------- */
-const CFG={url:'SUPABASE_URL_BURAYA',key:'SUPABASE_PUBLISHABLE_KEY_BURAYA'};
+const CFG={url:'https://bxkrahkjwbyywhcdwdkv.supabase.co',key:'sb_publishable_dfjWxh4_5groqQrnSC1lCw_M4jcbMRh'};
 let sb=null,started=false,currentRole='';
 const newId=()=>{const a=new Uint8Array(10);crypto.getRandomValues(a);return [...a].map(x=>(x%36).toString(36)).join('');};
 async function fetchAll(c){const out=[];for(let from=0;;from+=1000){
